@@ -117,15 +117,37 @@ class BigramLanguageModel(nn.Module):
 
 
 def main():
+    def valid_token_count(value):
+        try:
+            tokens = int(value)
+        except ValueError:
+            raise argparse.ArgumentTypeError(
+                "tokens must be an integer."
+            )
+
+        if tokens < 1 or tokens > 500:
+            raise argparse.ArgumentTypeError(
+                "tokens must be between 1 and 500."
+            )
+
+        return tokens
+
     parser = argparse.ArgumentParser()
     parser.add_argument("--prompt", default="Truth")
-    parser.add_argument("--tokens", type=int, default=500)
+    parser.add_argument(
+        "--tokens",
+        type=valid_token_count,
+        default=500
+    )
     args = parser.parse_args()
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
 
     # Load your saved checkpoint
-    checkpoint=torch.load("checkpoints/gandhi_gpt_checkpoint.pth",map_location=device)
+    checkpoint = torch.load(
+        "checkpoints/gandhi_gpt_checkpoint.pth",
+        map_location=device
+    )
 
     chars = checkpoint["chars"]
     stoi = {ch: i for i, ch in enumerate(chars)}
@@ -165,7 +187,6 @@ def main():
 
     print("\n--- GandhiGPT Generated Text ---\n")
     print(decode(output[0].tolist()))
-
 
 if __name__ == "__main__":
     main()
