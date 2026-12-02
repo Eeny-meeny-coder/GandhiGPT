@@ -234,6 +234,11 @@ def generate():
             "error": "Please provide a non-empty prompt."
         }), 400
 
+    if len(prompt) > 500:
+        return jsonify({
+            "error": "Prompt must be 500 characters or fewer."
+        }), 400
+    
     try:
         tokens = int(tokens)
     except (TypeError, ValueError):
