@@ -239,6 +239,16 @@ def generate():
             "error": "Prompt must be 500 characters or fewer."
         }), 400
     
+    if isinstance(tokens, bool):
+        return jsonify({
+            "error": "tokens must be an integer."
+        }), 400
+    
+    if isinstance(tokens, float) and not tokens.is_integer():
+        return jsonify({
+            "error": "tokens must be an integer."
+        }), 400
+    
     try:
         tokens = int(tokens)
     except (TypeError, ValueError):
