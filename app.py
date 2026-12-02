@@ -21,7 +21,12 @@ CORS(
     ]}},
 )
 
-CHECKPOINT_PATH = Path(__file__).parent / "checkpoints" / "gandhi_gpt_checkpoint.pth"
+CHECKPOINT_PATH = (
+    Path(__file__).parent
+    / "checkpoints"
+    / "gandhi_gpt_checkpoint.pth"
+)
+
 model = None
 stoi = None
 itos = None
@@ -35,7 +40,10 @@ class Head(nn.Module):
         self.key = nn.Linear(n_embd, head_size, bias=False)
         self.query = nn.Linear(n_embd, head_size, bias=False)
         self.value = nn.Linear(n_embd, head_size, bias=False)
-        self.register_buffer("tril", torch.tril(torch.ones(block_size, block_size)))
+        self.register_buffer(
+            "tril",
+            torch.tril(torch.ones(block_size, block_size))
+        )
         self.dropout = nn.Dropout(dropout)
 
     def forward(self, x):
@@ -43,7 +51,10 @@ class Head(nn.Module):
         k = self.key(x)
         q = self.query(x)
         wei = q @ k.transpose(-2, -1) * k.size(-1) ** -0.5
-        wei = wei.masked_fill(self.tril[:T, :T] == 0, float("-inf"))
+        wei = wei.masked_fill(
+            self.tril[:T, :T] == 0,
+            float("-inf")
+        )
         wei = F.softmax(wei, dim=-1)
         wei = self.dropout(wei)
         v = self.value(x)
@@ -83,7 +94,9 @@ class Block(nn.Module):
     def __init__(self, n_embd, n_head, block_size, dropout):
         super().__init__()
         head_size = n_embd // n_head
-        self.sa = MultiHeadAttention(n_head, head_size, n_embd, block_size, dropout)
+        self.sa = MultiHeadAttention(
+            n_head, head_size, n_embd, block_size, dropout
+        )
         self.ffwd = FeedFoward(n_embd, dropout)
         self.ln1 = nn.LayerNorm(n_embd)
         self.ln2 = nn.LayerNorm(n_embd)
@@ -95,7 +108,15 @@ class Block(nn.Module):
 
 
 class BigramLanguageModel(nn.Module):
-    def __init__(self, vocab_size, n_embd, block_size, n_head, n_layer, dropout):
+    def __init__(
+        self,
+        vocab_size,
+        n_embd,
+        block_size,
+        n_head,
+        n_layer,
+        dropout
+    ):
         super().__init__()
         self.block_size = block_size
         self.token_embedding_table = nn.Embedding(vocab_size, n_embd)
@@ -110,7 +131,9 @@ class BigramLanguageModel(nn.Module):
     def forward(self, idx):
         _, T = idx.shape
         tok_emb = self.token_embedding_table(idx)
-        pos_emb = self.position_embedding_table(torch.arange(T, device=idx.device))
+        pos_emb = self.position_embedding_table(
+            torch.arange(T, device=idx.device)
+        )
         x = tok_emb + pos_emb
         x = self.blocks(x)
         x = self.ln_f(x)
@@ -130,6 +153,7 @@ class BigramLanguageModel(nn.Module):
 
 def load_model():
     global model, stoi, itos, block_size, load_error
+
     if not CHECKPOINT_PATH.exists():
         load_error = f"Checkpoint not found: {CHECKPOINT_PATH}"
         return
@@ -141,6 +165,7 @@ def load_model():
             map_location=DEVICE,
             weights_only=False,
         )
+
         chars = checkpoint["chars"]
         stoi = {ch: i for i, ch in enumerate(chars)}
         itos = {i: ch for i, ch in enumerate(chars)}
@@ -154,9 +179,11 @@ def load_model():
             n_layer=checkpoint["n_layer"],
             dropout=checkpoint["dropout"],
         ).to(DEVICE)
+
         model.load_state_dict(checkpoint["model_state_dict"])
         model.eval()
         load_error = None
+
     except Exception as exc:
         load_error = str(exc)
         model = None
@@ -186,19 +213,33 @@ def health():
 @app.post("/generate")
 def generate():
     if model is None:
-        return jsonify({"error": "The model is not loaded.", "details": load_error}), 503
+        return jsonify({
+            "error": "The model is not loaded.",
+            "details": load_error
+        }), 503
 
-    payload = request.get_json(silent=True) or {}
+    payload = request.get_json(silent=True)
+
+    # Reject valid JSON values that are not objects.
+    if not isinstance(payload, dict):
+        return jsonify({
+            "error": "Request body must be a JSON object."
+        }), 400
+
     prompt = payload.get("prompt", "")
     tokens = payload.get("tokens", 200)
 
     if not isinstance(prompt, str) or not prompt.strip():
-        return jsonify({"error": "Please provide a non-empty prompt."}), 400
+        return jsonify({
+            "error": "Please provide a non-empty prompt."
+        }), 400
 
     try:
         tokens = int(tokens)
     except (TypeError, ValueError):
-        return jsonify({"error": "tokens must be an integer."}), 400
+        return jsonify({
+            "error": "tokens must be an integer."
+        }), 400
 
     tokens = max(1, min(tokens, 500))
 
@@ -211,14 +252,31 @@ def generate():
 
     try:
         encoded = [stoi[ch] for ch in prompt]
-        context = torch.tensor([encoded], dtype=torch.long, device=DEVICE)
+        context = torch.tensor(
+            [encoded],
+            dtype=torch.long,
+            device=DEVICE
+        )
+
         with torch.no_grad():
             output = model.generate(context, tokens)
-        generated_text = "".join(itos[i] for i in output[0].tolist())
-        return jsonify({"text": generated_text, "prompt": prompt, "tokens": tokens})
+
+        generated_text = "".join(
+            itos[i] for i in output[0].tolist()
+        )
+
+        return jsonify({
+            "text": generated_text,
+            "prompt": prompt,
+            "tokens": tokens
+        })
+
     except Exception as exc:
         app.logger.exception("Text generation failed")
-        return jsonify({"error": "Text generation failed.", "details": str(exc)}), 500
+        return jsonify({
+            "error": "Text generation failed.",
+            "details": str(exc)
+        }), 500
 
 
 if __name__ == "__main__":
