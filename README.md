@@ -1,84 +1,61 @@
 # GandhiGPT
 
-A small, character-level GPT-style language model trained on writings associated with Mahatma Gandhi.
+A character-level Transformer trained on writings by Mahatma Gandhi. GandhiGPT is an educational experiment in language modeling—not a factual chatbot or a representation of Gandhi’s views.
 
-[🌐 Try the live website](https://prashantjangir-git-hub.github.io/GandhiGPT/) · [💻 View the repository](https://github.com/prashantjangir-git-hub/GandhiGPT)
+🌐 **[Try the live demo](https://prashantjangir-git-hub.github.io/GandhiGPT/)** · **[View the repository](https://github.com/prashantjangir-git-hub/GandhiGPT)**
 
-GandhiGPT is an educational project exploring how a GPT-style language model is built—from preparing a text dataset and training a Transformer to generating text through a web application.
+## About the Project
 
-> **Note:** GandhiGPT generates experimental text based on patterns in its training data. It is not a factual chatbot, and its output should not be attributed to Mahatma Gandhi.
+GandhiGPT learns patterns from a text dataset of Gandhi’s writings and generates text one character at a time. The project explores how a small decoder-only Transformer can learn language patterns from a large text corpus.
 
-## What you can explore
+Generated text is AI-generated and should not be treated as authentic quotations or statements by Mahatma Gandhi.
 
-- An interactive text-generation website
-- A character-level, decoder-only Transformer implemented in PyTorch
-- A Python API that connects the trained model to the website
-- The training notebook and text-generation script
-- A simple example of deploying an ML model as a web application
+## Model Specifications
 
-## How it works
-
-GandhiGPT learns to predict the next character in a sequence. Given a prompt, it repeatedly predicts and samples the next character to generate a continuation.
-
-```text
-Prompt
-  ↓
-Character encoding
-  ↓
-Transformer model
-  ↓
-Next-character prediction
-  ↓
-Generated text
-```
-
-Unlike a conventional chatbot, GandhiGPT does not retrieve facts or answer questions from a knowledge base. It generates text from patterns learned during training.
-
-## Model details
-
-| Specification | Value |
-| --- | --- |
+| Parameter | Value |
+|---|---|
 | Architecture | Decoder-only Transformer |
 | Tokenization | Character-level |
-| Vocabulary size | 205 characters |
+| Vocabulary size | 205 |
 | Embedding dimension | 64 |
 | Attention heads | 4 |
 | Transformer layers | 4 |
 | Context length | 32 characters |
 | Training iterations | 5,000 |
-| Parameters | Approximately 228K |
+| Approximate parameters | 228K |
 | Framework | PyTorch |
 
-Reported final training loss: `1.5976`  
-Reported final validation loss: `1.5955`
+Reported training loss: **1.5976**  
+Reported validation loss: **1.5955**
 
-These losses measure the model’s character-prediction objective, not factual accuracy or conversational ability.
+**Pretrained checkpoint:** [`checkpoints/gandhi_gpt_checkpoint.pth`](checkpoints/gandhi_gpt_checkpoint.pth)
 
 ## Dataset
 
-The model was trained on a cleaned text dataset derived from [AbelTheGeorge/Gandhi-Dataset](https://github.com/AbelTheGeorge/Gandhi-Dataset).
+The training data is derived from the [Gandhi Dataset](https://github.com/AbelTheGeorge/Gandhi-Dataset) by AbelTheGeorge.
 
-The prepared text contains approximately 79.4 million characters and 90,915 lines. The original dataset is not included in this repository.
+The prepared text contains approximately 79.4 million characters across 90,915 lines. The cleaned dataset is not included in this repository.
 
-See [`data/README.md`](data/README.md) for dataset details and attribution.
+Please refer to the original dataset source for its licensing and usage terms.
 
-## Project structure
+## Project Structure
 
 ```text
 GandhiGPT/
-├── checkpoints/          # Model checkpoint and notes
-├── data/                 # Dataset information
-├── app.py                # Flask API
-├── gandhi_generate.py    # Text generation script
-├── gandhi_gpt.ipynb       # Training notebook
-├── index.html            # Website
-├── style.css             # Website styles
-├── script.js             # Website interactions
-├── requirements.txt      # Python dependencies
+├── checkpoints/
+│   └── gandhi_gpt_checkpoint.pth
+├── data/
+├── app.py
+├── gandhi_generate.py
+├── gandhi_gpt.ipynb
+├── index.html
+├── script.js
+├── style.css
+├── requirements.txt
 └── README.md
 ```
 
-## Run locally
+## Run Locally
 
 ### 1. Clone the repository
 
@@ -90,73 +67,46 @@ cd GandhiGPT
 ### 2. Install dependencies
 
 ```bash
-python -m pip install -r requirements.txt
+pip install -r requirements.txt
 ```
 
-### 3. Generate text
-
-Make sure the trained checkpoint is available at `checkpoints/gandhi_gpt_checkpoint.pth`, then run:
-
-```bash
-python gandhi_generate.py --prompt "Truth" --tokens 300
-```
-
-Change the prompt and token count to experiment with different continuations.
-
-### 4. Run the API
+### 3. Run the application
 
 ```bash
 python app.py
 ```
 
-The frontend is hosted separately. For local testing, configure the API URL in `script.js` to point to your local backend.
-
-### 5. Train the model
-
-Open `gandhi_gpt.ipynb` in Google Colab or Jupyter Notebook. Training from scratch also requires the cleaned dataset file, `gandhi_clean.txt`, in the location expected by the notebook.
+Open the local address shown in your terminal.
 
 ## Contributing
 
-Contributions are welcome! You can help improve GandhiGPT through bug fixes, tests, documentation, interface improvements, and thoughtful feature additions.
+Contributions are welcome! You can help improve the project by:
 
-**To contribute:**
+- Reporting bugs or suggesting features through GitHub Issues.
+- Improving the interface, accessibility, or user experience.
+- Improving model inference, documentation, or code quality.
+- Testing the application and submitting focused pull requests.
 
-1. Check the existing [issues](https://github.com/prashantjangir-git-hub/GandhiGPT/issues), or open one to discuss a change.
-2. Fork the repository and create a branch for your work.
-3. Make a focused change and test it.
-4. Open a pull request describing what you changed and why.
-
-Please keep pull requests focused and avoid unrelated changes. If you are unsure where to start, open an issue and ask.
+For larger changes, please open an issue first to discuss the proposed improvement.
 
 ## Limitations
 
-GandhiGPT is a small experimental model built for learning and exploration.
-
-- It generates character-level text and may produce repetition, incomplete sentences, or meaningless output.
-- It does not perform factual question answering or internet searches.
-- Generated text is not verified historical material.
-- Output must not be presented as an authentic quotation or statement by Mahatma Gandhi.
-
-The project demonstrates the foundations of GPT-style pretraining; it does not reproduce Gandhi’s actual voice, opinions, or beliefs.
+- The model is small and experimental; generated text may be repetitive, incoherent, or inaccurate.
+- It does not verify facts or understand historical context.
+- Generated text is not attributable to Mahatma Gandhi.
+- The model and demo are intended for educational and research exploration.
 
 ## Acknowledgements
 
-- **Andrej Karpathy** — for the educational GPT implementation tutorial.
-- **AbelTheGeorge** — for the original Gandhi dataset repository.
-- **Publications Division, Government of India** — for the underlying collected works referenced in the dataset attribution.
+- [AbelTheGeorge/Gandhi-Dataset](https://github.com/AbelTheGeorge/Gandhi-Dataset) for the source dataset.
+- The PyTorch team and open-source community for the tools and resources that made this project possible.
 
-Please consult the original dataset repository and source publications for applicable usage and redistribution terms.
+## License
 
-## Disclaimer
+The original source code and documentation are licensed under the MIT License. See [`LICENSE`](LICENSE) for details.
 
-GandhiGPT is an independent educational project. It is not affiliated with, endorsed by, or officially associated with Mahatma Gandhi, the Government of India, or the Publications Division.
+The dataset, trained checkpoint, and other third-party materials may be subject to separate terms. Please check their respective licenses before reuse.
 
-All generated output is experimental machine-generated text and should not be attributed to Mahatma Gandhi.
+---
 
-## Author
-
-**Prashant Jangir**
-
-Built as a learning project to explore Transformer architecture, GPT-style pretraining, dataset preparation, and deploying a language model as a web application.
-
-If you find the project interesting, try the [live website](https://prashantjangir-git-hub.github.io/GandhiGPT/) or contribute through the [GitHub repository](https://github.com/prashantjangir-git-hub/GandhiGPT).
+Made as a learning project exploring language modeling with a small Transformer.
