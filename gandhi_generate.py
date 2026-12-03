@@ -168,8 +168,9 @@ def main():
     unknown = [ch for ch in prompt if ch not in stoi]
 
     if unknown:
-        raise ValueError(
-            f"Prompt contains characters not in vocabulary: {unknown}"
+        unknown_chars = ", ".join(repr(ch) for ch in unknown)
+        parser.error(
+            f"prompt contains unsupported characters: {unknown_chars}"
         )
 
     context = torch.tensor(
