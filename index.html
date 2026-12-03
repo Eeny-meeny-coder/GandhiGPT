@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -21,12 +22,25 @@
       <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
       <span>Gandhi<span class="brand-light">GPT</span></span>
     </a>
-    <nav class="top-nav" aria-label="Main navigation">
+
+    <nav class="top-nav" id="mainNavigation" aria-label="Main navigation">
       <a href="#about">About</a>
       <a href="#architecture">Architecture</a>
       <a href="#training">Training</a>
       <a href="https://github.com/prashantjangir-git-hub/GandhiGPT" target="_blank" rel="noreferrer">GitHub ↗</a>
     </nav>
+
+    <button
+      class="mobile-menu-toggle"
+      id="mobileMenuToggle"
+      type="button"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="mainNavigation">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
 
     <button
       class="theme-toggle"
@@ -131,120 +145,99 @@
       </div>
     </section>
 
-     <section class="about-section" id="about">
-
-    <div class="about-intro">
+    <section class="about-section" id="about">
+      <div class="about-intro">
         <div class="eyebrow">BEHIND THE EXPERIMENT</div>
-
         <h2>
-        Small model.<br>
-        <em>Big questions.</em>
+          Small model.<br>
+          <em>Big questions.</em>
         </h2>
-
         <p class="about-description">
-        GandhiGPT is an educational experiment exploring
-        how machines learn patterns in human language.
-        It was trained from scratch using a decoder-only
-        Transformer architecture and cleaned text from
-        writings associated with Mahatma Gandhi.
+          GandhiGPT is an educational experiment exploring
+          how machines learn patterns in human language.
+          It was trained from scratch using a decoder-only
+          Transformer architecture and cleaned text from
+          writings associated with Mahatma Gandhi.
         </p>
-    </div>
+      </div>
 
-    <div class="about-copy">
-
+      <div class="about-copy">
         <div class="stat-grid">
-
-        <div class="stat">
+          <div class="stat">
             <b>~228K</b>
             <span>Model parameters</span>
-        </div>
-
-        <div class="stat">
+          </div>
+          <div class="stat">
             <b>4</b>
             <span>Transformer layers</span>
-        </div>
-
-        <div class="stat">
+          </div>
+          <div class="stat">
             <b>5,000</b>
-           <span>Training iterations</span>
-        </div>
-
+            <span>Training iterations</span>
+          </div>
         </div>
 
         <div class="training-results">
-
-        <div class="eyebrow">FINAL TRAINING RESULTS</div>
-
-        <div class="loss-row">
+          <div class="eyebrow">FINAL TRAINING RESULTS</div>
+          <div class="loss-row">
             <span>Training loss</span>
             <strong>1.5976</strong>
-        </div>
-
-        <div class="loss-row">
+          </div>
+          <div class="loss-row">
             <span>Validation loss</span>
             <strong>1.5955</strong>
-        </div>
-
-        <p class="small-note">
+          </div>
+          <p class="small-note">
             Loss values are from the final reported training evaluation.
             Lower values indicate better next-character prediction
             on the evaluated data.
-        </p>
-
+          </p>
         </div>
 
         <a class="text-link"
-            href="https://github.com/prashantjangir-git-hub/GandhiGPT"
-            target="_blank"
-            rel="noreferrer">
-            Explore the source code on GitHub ↗
+          href="https://github.com/prashantjangir-git-hub/GandhiGPT"
+          target="_blank"
+          rel="noreferrer">
+          Explore the source code on GitHub ↗
         </a>
-
-    </div>
-
+      </div>
     </section>
 
-
-<!-- MODEL ARCHITECTURE -->
-
+    <!-- MODEL ARCHITECTURE -->
     <section class="details-section" id="architecture">
-
       <div class="eyebrow">HOW IT WORKS</div>
-
       <h2>Inside the <em>architecture.</em></h2>
-
-    <p class="details-intro">
+      <p class="details-intro">
         GandhiGPT learns to predict the next character
         based on the characters that came before it.
-    </p>
+      </p>
 
-    <div class="architecture-grid">
-
+      <div class="architecture-grid">
         <div class="detail-card">
-        <div class="detail-number">01</div>
-        <h3>Input encoding</h3>
-        <p>
+          <div class="detail-number">01</div>
+          <h3>Input encoding</h3>
+          <p>
             Text is broken into individual characters.
             Each character is converted into a numerical token.
-        </p>
+          </p>
         </div>
 
         <div class="detail-card">
-        <div class="detail-number">02</div>
-        <h3>Token embeddings</h3>
-        <p>
+          <div class="detail-number">02</div>
+          <h3>Token embeddings</h3>
+          <p>
             The model transforms character tokens into
             numerical vectors that it can process.
-        </p>
+          </p>
         </div>
 
         <div class="detail-card">
-        <div class="detail-number">03</div>
-        <h3>Self-attention</h3>
-        <p>
+          <div class="detail-number">03</div>
+          <h3>Self-attention</h3>
+          <p>
             Attention allows the model to use earlier
             characters in the sequence when predicting the next one.
-        </p>
+          </p>
         </div>
 
         <div class="detail-card">
@@ -255,34 +248,25 @@
             to produce a continuation of your prompt.
           </p>
         </div>
-
       </div>
-
     </section>
 
-
-<!-- TRAINING AND DATASET -->
-
+    <!-- TRAINING AND DATASET -->
     <section class="details-section" id="training">
-
       <div class="eyebrow">LEARNING FROM TEXT</div>
-
       <h2>The training <em>journey.</em></h2>
 
       <div class="training-grid">
-
         <div class="training-card">
           <h3>The dataset</h3>
           <p>
             GandhiGPT was trained on a cleaned text dataset
             containing writings associated with Mahatma Gandhi.
           </p>
-
           <p>
             The dataset contains approximately 79.4 million
             characters and 205 unique characters.
           </p>
-
           <a
             class="text-link"
             href="https://github.com/AbelTheGeorge/Gandhi-Dataset"
@@ -298,42 +282,31 @@
             During training, the model learns to predict
             the next character in a sequence.
           </p>
-
           <p>
             It uses a training and validation split to
             evaluate how well it learns patterns in the text.
           </p>
-
           <div class="training-fact">
             <span>Training iterations</span>
             <strong>5,000</strong>
           </div>
-
           <div class="training-fact">
             <span>Vocabulary size</span>
             <strong>205 characters</strong>
           </div>
         </div>
-
       </div>
-
     </section>
 
-
-<!-- LIMITATIONS -->
-
+    <!-- LIMITATIONS -->
     <section class="limitations-section">
-
       <div class="eyebrow">AN IMPORTANT NOTE</div>
-
       <h2>What GandhiGPT <em>isn't.</em></h2>
-
       <p>
         GandhiGPT is a small experimental language model.
         It is not ChatGPT, a search engine, or a factual
         question-answering system.
       </p>
-
       <p>
         Its output is generated from patterns learned during
         training. It may produce incomplete, inaccurate,
@@ -341,7 +314,6 @@
         should not be treated as an authentic quotation
         or statement by Mahatma Gandhi.
       </p>
-
     </section>
   </main>
 
@@ -350,6 +322,62 @@
     <span>Made with ❤️ by Prashant Jangir</span>
     <a href="https://github.com/prashantjangir-git-hub/GandhiGPT" target="_blank" rel="noreferrer">View repository ↗</a>
   </footer>
+
   <script src="script.js"></script>
+
+  <script>
+    // Mobile navigation menu
+    (() => {
+      const menuButton = document.getElementById("mobileMenuToggle");
+      const navigation = document.getElementById("mainNavigation");
+
+      if (!menuButton || !navigation) return;
+
+      function closeMenu() {
+        navigation.classList.remove("mobile-menu-open");
+        menuButton.classList.remove("active");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Open navigation menu");
+      }
+
+      menuButton.addEventListener("click", () => {
+        const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+
+        if (isOpen) {
+          closeMenu();
+        } else {
+          navigation.classList.add("mobile-menu-open");
+          menuButton.classList.add("active");
+          menuButton.setAttribute("aria-expanded", "true");
+          menuButton.setAttribute("aria-label", "Close navigation menu");
+        }
+      });
+
+      navigation.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", closeMenu);
+      });
+
+      document.addEventListener("click", event => {
+        if (
+          !navigation.contains(event.target) &&
+          !menuButton.contains(event.target)
+        ) {
+          closeMenu();
+        }
+      });
+
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+          closeMenu();
+        }
+      });
+
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 650) {
+          closeMenu();
+        }
+      });
+    })();
+  </script>
 </body>
 </html>

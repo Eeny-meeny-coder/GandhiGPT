@@ -521,3 +521,112 @@ body {
     will-change: auto;
   }
 }
+
+/* ========================================
+   GANDHIGPT — MOBILE NAVIGATION
+======================================== */
+
+/* Hidden on desktop */
+.mobile-menu-toggle {
+  display: none;
+  width: 40px;
+  height: 40px;
+  padding: 9px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.mobile-menu-toggle span {
+  display: block;
+  width: 19px;
+  height: 2px;
+  border-radius: 3px;
+  background: var(--olive);
+  transition: transform .25s ease, opacity .2s ease;
+}
+
+/* Hamburger transforms into a cross */
+.mobile-menu-toggle.active span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.mobile-menu-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.mobile-menu-toggle.active span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Mobile layout */
+@media (max-width: 650px) {
+  .topbar {
+    position: relative;
+    z-index: 20;
+    gap: 10px;
+  }
+
+  .mobile-menu-toggle {
+    display: flex;
+    margin-left: auto;
+  }
+
+  /* Closed menu */
+  .top-nav {
+    display: none;
+  }
+
+  /* Open dropdown menu */
+  .top-nav.mobile-menu-open {
+    display: flex;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 30;
+
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+
+    padding: 10px 22px 15px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 12px 20px rgba(0, 0, 0, .12);
+  }
+
+  .top-nav.mobile-menu-open a {
+    display: block;
+    padding: 14px 4px;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+    font-size: 13px;
+  }
+
+  .top-nav.mobile-menu-open a:last-child {
+    border-bottom: none;
+  }
+
+  .top-nav.mobile-menu-open a:hover {
+    color: var(--saffron);
+  }
+
+  .top-cta {
+    white-space: nowrap;
+  }
+}
+
+/* Accessibility: reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .mobile-menu-toggle span {
+    transition: none;
+  }
+}
