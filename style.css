@@ -630,3 +630,23 @@ body {
     transition: none;
   }
 }
+
+/* Prompt character counter */
+.prompt-input-wrapper {
+    position: relative;
+}
+
+.character-counter {
+    display: flex;
+    justify-content: flex-end;
+    padding: 4px 8px 0;
+    font-size: 11px;
+    color: var(--text-muted, #888);
+    opacity: 0.75;
+    pointer-events: none;
+    transition: color 0.2s ease;
+}
+
+#charCount {
+    font-variant-numeric: tabular-nums;
+}
