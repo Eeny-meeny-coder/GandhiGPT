@@ -121,29 +121,25 @@ def main():
         try:
             tokens = int(value)
         except ValueError:
-            raise argparse.ArgumentTypeError(
-                "tokens must be an integer."
-            )
+            raise argparse.ArgumentTypeError("tokens must be an integer.")
 
         if tokens < 1 or tokens > 500:
-            raise argparse.ArgumentTypeError(
-                "tokens must be between 1 and 500."
-            )
+            raise argparse.ArgumentTypeError("tokens must be between 1 and 500.")
 
         return tokens
 
+    def valid_prompt(value):
+        if not value.strip():
+            raise argparse.ArgumentTypeError("prompt must not be empty.")
+        return value
+
     parser = argparse.ArgumentParser()
-    parser.add_argument("--prompt", default="Truth")
-    parser.add_argument(
-        "--tokens",
-        type=valid_token_count,
-        default=500
-    )
+    parser.add_argument("--prompt", type=valid_prompt, default="Truth")
+    parser.add_argument("--tokens", type=valid_token_count, default=500)
     args = parser.parse_args()
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
 
-    # Load your saved checkpoint
     checkpoint = torch.load(
         "checkpoints/gandhi_gpt_checkpoint.pth",
         map_location=device
@@ -168,7 +164,6 @@ def main():
     model.load_state_dict(checkpoint["model_state_dict"])
     model.eval()
 
-    # Unknown characters cannot be encoded
     prompt = args.prompt
     unknown = [ch for ch in prompt if ch not in stoi]
 
